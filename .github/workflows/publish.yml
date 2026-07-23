@@ -19,5 +19,8 @@ jobs:
         with:
           node-version: '22'
           registry-url: 'https://registry.npmjs.org'
-      - run: npm install -g npm@latest    # trusted publishing needs npm >= 11.5.1
-      - run: npm publish                  # OIDC auth + automatic provenance (no token)
+      - name: Publish (OIDC trusted publishing)
+        run: |
+          npm install -g npm@latest    # trusted publishing needs npm >= 11.5.1
+          echo "node: $(node -v)  npm: $(npm -v)"   # must be npm >= 11.5.1 for OIDC
+          npm publish                  # OIDC auth + automatic provenance (no token)
