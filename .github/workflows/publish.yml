@@ -17,10 +17,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: '22'
+          node-version: '24'           # Node 24 bundles npm >= 11.5.1 (needed for OIDC)
           registry-url: 'https://registry.npmjs.org'
       - name: Publish (OIDC trusted publishing)
         run: |
-          npm install -g npm@latest    # trusted publishing needs npm >= 11.5.1
+          npm install -g npm@latest    # belt-and-suspenders: ensure npm >= 11.5.1
+          hash -r                      # drop bash's cached path to the old npm binary
           echo "node: $(node -v)  npm: $(npm -v)"   # must be npm >= 11.5.1 for OIDC
           npm publish                  # OIDC auth + automatic provenance (no token)

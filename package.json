@@ -1,6 +1,6 @@
 {
   "name": "@gr-oss-developers/trusted-publishing-demo",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "Throwaway package to validate npm trusted publishing (OIDC) end-to-end.",
   "license": "MIT",
   "type": "module",
